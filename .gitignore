@@ -1,36 +1,43 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+# Next.js prototype (throwaway demo — see ../CLAUDE.md). Generated/installed
+# artifacts only; source under src/ and specs/ is committed.
 
 # dependencies
 /node_modules
 /.pnp
-.pnp.js
-.yarn/install-state.gz
-
-# testing
-/coverage
+.pnp.*
+.yarn/*
 
 # next.js
 /.next/
 /out/
 
-# production
+# production build
 /build
+/dist
 
 # misc
 .DS_Store
 *.pem
 
-# debug
+# debug logs
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+.pnpm-debug.log*
 
-# local env files
+# env files
+.env
 .env*.local
-
-# vercel
-.vercel
 
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# v1 legacy reference material (screenshots, HTML/CSS/JS dumps, screen
+# recordings, workflow docs) — kept locally only, not committed. Some files
+# exceed remote size limits (159 MB .mov) and are read-only reference per
+# ../../../CLAUDE.md §1. Share these via Drive/Notion instead.
+/specs/v1-reference/
+
+# Agent worktrees
+.claude/worktrees/

@@ -1,36 +1,9 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# docs/po/prototype/ — PO UX prototype
 
-## Getting Started
+This is where the PO builds the **throwaway demo prototype**. Standard: [`../CLAUDE.md`](../CLAUDE.md) → *Prototype rules*.
 
-First, run the development server:
+- **Stack:** Next.js (App Router) + TypeScript + Tailwind CSS — the same stack, token *values*, and component library as `frontend/` (component library per [ADR-0003](../../tech-lead/adr/0003-frontend-component-library.md)), so the demo looks like production and components transfer on handoff.
+- **Purpose:** UX validation only — **demo-grade**: mock data, no real API/auth/i18n/tests. It is **thrown away** once the screens ship; `frontend/` is the real production app and owns the authoritative tokens/components.
+- **Not yet scaffolded.** The earlier CDN (React+Tailwind via `<script>`) scaffold was removed when the standard moved to Next.js (`DEC-010` amendment / `DEC-012`). Scaffold a Next.js app here when ready; `node_modules/` and `.next/` stay gitignored.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+> Reminder (from the standard): login must show a **demo login per role**; routes mirror the PRD modules; every screen shows loading/empty/error/success; the prototype shows layout & flow, **not** validation rules or money rounding (those live in the PRD §10).

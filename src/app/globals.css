@@ -1,94 +1,552 @@
+/* Fonts are loaded via next/font (Inter, Noto Sans Khmer, Noto Sans KR) — no CDN @import. */
+@import "tailwindcss";
 @import "tw-animate-css";
-@import "shadcn/tailwind.css";
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
+/* Tailwind v4: class-based dark mode (replaces v3 `darkMode: ["class"]`). */
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Theme tokens — migrated from the former tailwind.config.ts `theme.extend`.
+ * `inline` resolves the var() against :root/.dark at use-site so dark mode works.
+ * Edit the raw HSL values in :root / .dark below; these just map them to utilities.
+ */
+@theme inline {
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+
+  --color-sidebar: hsl(var(--sidebar-background));
+  --color-sidebar-foreground: hsl(var(--sidebar-foreground));
+  --color-sidebar-primary: hsl(var(--sidebar-primary));
+  --color-sidebar-primary-foreground: hsl(var(--sidebar-primary-foreground));
+  --color-sidebar-accent: hsl(var(--sidebar-accent));
+  --color-sidebar-accent-foreground: hsl(var(--sidebar-accent-foreground));
+  --color-sidebar-border: hsl(var(--sidebar-border));
+  --color-sidebar-ring: hsl(var(--sidebar-ring));
+
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+
+  --font-sans: 'Inter', 'Noto Sans Khmer', 'Noto Sans KR', sans-serif;
+  --font-khmer: 'Noto Sans Khmer', sans-serif;
+  --font-korean: 'Noto Sans KR', sans-serif;
+
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+}
+
+@keyframes accordion-down {
+  from { height: 0; }
+  to { height: var(--radix-accordion-content-height); }
+}
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); }
+  to { height: 0; }
 }
 
 @layer base {
-  .theme {
-    --font-heading: var(--font-sans);
-    --font-sans: var(--font-sans);
-  }
   :root {
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
-    --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
-    --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.708 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --radius: 0.625rem;
-    --sidebar: oklch(0.985 0 0);
-    --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: oklch(0.205 0 0);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.97 0 0);
-    --sidebar-accent-foreground: oklch(0.205 0 0);
-    --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: oklch(0.708 0 0);
+    --background: 0 0% 100%;
+    --foreground: 0 0% 9%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 9%;
+    --primary: 205.95 100% 36.3%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 9%;
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 45%;
+    --accent: 0 0% 96%;
+    --accent-foreground: 0 0% 9%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 205.95 100% 36.3%;
+    --radius: 0.5rem;
+    --chart-1: 206 100% 36%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 43 74% 66%;
+    --chart-4: 12 76% 61%;
+    --chart-5: 4 90% 58%;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 205.95 100% 36.3%;
   }
+
   .dark {
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.205 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.205 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.922 0 0);
-    --primary-foreground: oklch(0.205 0 0);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
-    --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.556 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --sidebar: oklch(0.205 0 0);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.488 0.243 264.376);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.269 0 0);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.556 0 0);
+    --background: 0 0% 9%;
+    --foreground: 0 0% 97%;
+    --card: 0 0% 13%;
+    --card-foreground: 0 0% 97%;
+    --popover: 0 0% 13%;
+    --popover-foreground: 0 0% 97%;
+    --primary: 206 100% 42%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 17%;
+    --secondary-foreground: 0 0% 97%;
+    --muted: 0 0% 17%;
+    --muted-foreground: 0 0% 64%;
+    --accent: 0 0% 17%;
+    --accent-foreground: 0 0% 97%;
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 0 0% 97%;
+    --border: 0 0% 17%;
+    --input: 0 0% 17%;
+    --ring: 206 100% 42%;
+    --chart-1: 206 100% 36%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 43 74% 66%;
+    --chart-4: 12 76% 61%;
+    --chart-5: 4 90% 58%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 205.95 100% 36.3%;
   }
+}
+
+@media print {
+  @page { size: A4 portrait; margin: 10mm 10mm; }
+  body { background: #fff; }
+  /* Make sure nothing clips the voucher: kill any leftover overflow / fixed heights */
+  html, body { overflow: visible !important; height: auto !important; }
+  /* Force the print template to sit at the top of the page, full-width, regardless of any
+     ancestor that still has scroll/overflow/margin in print mode. */
+  #print-root { display: block !important; position: absolute; left: 0; top: 0; width: 100%; }
+}
+
+@keyframes highlight-fill {
+  0%   { background-color: #fef9c3; }
+  100% { background-color: transparent; }
+}
+
+.animate-highlight-fill {
+  animation: highlight-fill 1000ms ease-out;
+}
+
+@layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background;
+    font-family: 'Inter', 'Noto Sans Khmer', 'Noto Sans KR', sans-serif;
+    /*
+     * ─── TYPOGRAPHY RULE (read me before changing) ───────────────────────────
+     * Body content must be EASY to read at arm's length on a typical monitor.
+     *
+     *   • Minimum size for any user-facing content: 14px (text-sm).
+     *     Use text-xs (12px) ONLY for tertiary metadata — counts, timestamps,
+     *     small captions next to icons. Never for instructions, labels,
+     *     paragraphs, or table data.
+     *
+     *   • Color hierarchy:
+     *       - Body / paragraph / table data : #374151 (gray-700)
+     *       - Section labels / sidebar nav  : #1f2937 (gray-800)
+     *       - Tertiary metadata             : #6b7280 (gray-500)
+     *
+     *   • Weight:
+     *       - Body / paragraph              : 400
+     *       - Form labels                   : 500
+     *       - Sidebar nav / headings / table headers : 600–700
+     *
+     *   • Letter-spacing: -0.03em globally; reset to normal inside tables.
+     *   • Line-height: 1.4–1.5 for paragraphs and lists.
+     * ──────────────────────────────────────────────────────────────────────────
+     */
+    color: #494949;
+    letter-spacing: -0.03em;
   }
-  html {
-    @apply font-sans;
+  table {
+    letter-spacing: normal;
   }
+}
+
+/* ── Popover/Command inside a modal Dialog ─────────────────────────────────────
+ * A modal Radix Dialog locks `body { pointer-events: none }`. Radix portals each
+ * popover into a generated `[data-radix-popper-content-wrapper]` under <body>, so
+ * that wrapper inherits `none`. PopoverContent itself sets `pointer-events: auto`,
+ * but the click still gets read as "outside" the popover and dismisses it — so a
+ * Command search field inside a dialog combobox can't be clicked/typed into.
+ * Re-enabling pointer events on the wrapper fixes it. Only has any effect while a
+ * modal dialog is open (otherwise body is already `auto`). */
+[data-radix-popper-content-wrapper] {
+  pointer-events: auto !important;
+}
+
+/* ── Input / Textarea baseline (_common.css) ───────────────────────────────── */
+input::placeholder,
+textarea::placeholder {
+  color: #ccc;
+  font-weight: 300;
+}
+
+input[type=text],
+input[type=email],
+input[type=tel],
+input[type=password],
+input[type=search],
+input[type=number] {
+  border: 1px solid #ECEFF1;
+  font-size: 14px;
+  height: 30px;
+  padding: 0 8px 0 10px;
+  border-radius: 5px;
+}
+
+input[type=text]:focus,
+input[type=email]:focus,
+input[type=tel]:focus,
+input[type=password]:focus,
+input[type=search]:focus,
+input[type=number]:focus {
+  border-color: #898B8C;
+  outline: none;
+}
+
+textarea {
+  border: 1px solid #ECEFF1;
+  border-radius: 5px;
+  padding: 8px 10px;
+}
+
+textarea:focus {
+  border-color: #898B8C;
+  outline: none;
+}
+
+/* ── Global typography baseline — V1 rule applied to every element. ─────────── */
+*,
+*::before,
+*::after,
+body,
+th,
+td,
+input,
+select,
+button,
+textarea {
+  font-family: 'Inter', 'Noto Sans Khmer', 'Noto Sans KR', sans-serif !important;
+  letter-spacing: -0.03em;
+}
+
+body,
+th,
+td,
+input,
+select,
+button,
+textarea {
+  font-style: normal;
+  font-weight: normal;
+  line-height: 1.2;
+}
+/* NOTE: color is intentionally NOT forced here. This block is unlayered, so a
+   `color: #494949` would beat Tailwind's layered text-color utilities (which live
+   in @layer) regardless of specificity — silently turning `text-white` /
+   `text-primary-foreground` on buttons into grey. Default text colour still comes
+   from `body { color: #494949 }` via inheritance; explicit colour utilities now win.
+   Table cells keep their own forced colour in the `table th, td` rule below. */
+
+/* All button text is bold — covers Button component and raw <button> elements.
+   Font-size is intentionally NOT forced here so dropdown/select/menu triggers
+   (which are also <button> elements via Radix) keep their original sizes. */
+button {
+  font-weight: 700 !important;
+}
+
+/* V1 table density — outside @layer so Tailwind utilities don't override. 13px for compact data tables. */
+table th,
+table td,
+table th > *,
+table td > * {
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+  letter-spacing: 0 !important;
+  color: #494949 !important;
+}
+
+table th,
+table th > * {
+  font-weight: 600 !important;
+}
+
+table td,
+table td * {
+  font-weight: 500 !important;
+}
+
+table tfoot td,
+table tfoot td * {
+  font-weight: 700 !important;
+}
+
+table tfoot,
+table tfoot tr,
+table tfoot td {
+  background-color: #fafafa !important;
+}
+
+table tfoot tr,
+table tfoot td {
+  border-top: 0 !important;
+  border-bottom: 0 !important;
+}
+
+/* Bridge any sub-pixel seam between the two footer rows with a 1px border
+   matching the footer background — invisible but fills the gap. */
+table tfoot tr:nth-last-child(2) td {
+  border-bottom: 1px solid #fafafa !important;
+}
+
+/* Footer rows stick to the bottom of the scrollable table container so totals
+   stay visible when the user scrolls vertically through data rows. */
+table tfoot tr:nth-last-child(2) td {
+  position: sticky;
+  bottom: var(--tfoot-row-height, 44px);
+  z-index: 30;
+  /* Extend 3px downward so any sub-pixel seam against the next row is hidden. */
+  box-shadow: 0 3px 0 0 #fafafa;
+}
+table tfoot tr:last-child td {
+  position: sticky;
+  bottom: 0;
+  z-index: 30;
+}
+/* Paint a 3px #fafafa strip above each last-row td to absorb any sub-pixel
+   seam against the preceding tfoot row. */
+table tfoot tr:last-child td::before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: #fafafa;
+  pointer-events: none;
+}
+table tfoot tr:only-child td {
+  position: sticky;
+  bottom: 0;
+  z-index: 30;
+}
+
+
+/* Push the native <input type="date"> calendar picker indicator to the right edge.
+   Chromium lays the shadow-DOM parts (datetime-edit + picker-indicator) inline,
+   so `margin-left: auto` on the indicator alone isn't honored. Expanding the
+   datetime-edit part to fill remaining space pushes the indicator flush right. */
+input[type="date"] {
+  position: relative;
+}
+input[type="date"]::-webkit-datetime-edit {
+  flex: 1 1 0% !important;
+  width: 100%;
+}
+input[type="date"]::-webkit-calendar-picker-indicator {
+  margin-left: auto !important;
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+/* Force #494949 for grayscale text utilities everywhere EXCEPT inside the top header.
+   Intentional colorful classes (text-white, text-primary, text-blue-*, text-red-*,
+   text-destructive, status badges, etc.) are NOT included here and remain untouched. */
+:is(.text-gray-300,
+    .text-gray-400,
+    .text-gray-500,
+    .text-gray-600,
+    .text-gray-700,
+    .text-gray-800,
+    .text-gray-900,
+    .text-foreground,
+    .text-muted-foreground,
+    .text-card-foreground,
+    .text-popover-foreground,
+    .text-secondary-foreground,
+    .text-accent-foreground):not(header *) {
+  color: #494949 !important;
+}
+
+/* ── Table row interactions (_common.css) ──────────────────────────────────── */
+table tbody tr + tr {
+  border-top: 1px solid #ECEFF1;
+}
+table tbody tr:hover {
+  background-color: #f5f8fa;
+}
+table tbody tr td {
+  height: 45px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Selected / active row */
+table tbody tr.chk-active,
+table tbody tr.chk-active td {
+  background-color: #EBF7FF !important;
+}
+
+/* Row state variants */
+table tbody tr.gray-bg  { background-color: #FAFAFA; }
+table tbody tr.yellow-bg { background-color: #FFFEDB; }
+table tbody tr.green-bg  { background-color: #ECFCF2; }
+
+/* Sub-text line inside a table cell */
+table tbody tr td span.sub_txt {
+  display: block;
+  font-size: 11px !important;
+  color: #999 !important;
+  font-weight: 500 !important;
+}
+
+/* ── Color utility classes (_common.css) ───────────────────────────────────── */
+.cBlack { color: #494949 !important; }
+.cGray  { color: #A6A6A6 !important; }
+.cBlue  { color: #0069B9 !important; }
+.cRed   { color: #CB0D0D !important; }
+.cGreen { color: #009688 !important; }
+
+/* ── Font-size utility classes (_common.css) ───────────────────────────────── */
+.f11 { font-size: 11px !important; }
+.f12 { font-size: 12px !important; }
+.f13 { font-size: 13px !important; }
+.f14 { font-size: 14px !important; }
+.f15 { font-size: 15px !important; }
+.f16 { font-size: 16px !important; }
+.f17 { font-size: 17px !important; }
+.f18 { font-size: 18px !important; }
+.f19 { font-size: 19px !important; }
+.f20 { font-size: 20px !important; }
+
+/* Contacts table body scrollbar */
+.contacts-table-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+.contacts-table-scroll::-webkit-scrollbar-track { background: #f3f4f6; }
+.contacts-table-scroll::-webkit-scrollbar-thumb { background-color: #9ca3af; border-radius: 9999px; }
+.contacts-table-scroll::-webkit-scrollbar-thumb:hover { background-color: #6b7280; }
+.contacts-table-scroll::-webkit-scrollbar-corner { background: #f3f4f6; }
+.contacts-table-scroll { scrollbar-width: thin; scrollbar-color: #9ca3af #f3f4f6; }
+
+/* ── Thin scrollbar helper (_common.css) ───────────────────────────────────── */
+.scroll-bar-custom::-webkit-scrollbar {
+  width: 5px;
+  background-color: rgba(0, 0, 0, 0.05);
+  border-radius: 3px;
+}
+.scroll-bar-custom::-webkit-scrollbar-thumb {
+  width: 5px;
+  background-color: rgba(0, 0, 0, 0.10);
+  border-radius: 3px;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+.scroll-bar-custom::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(0, 0, 0, 0.65);
+  border: 1px solid rgba(0, 0, 0, 0.88);
+}
+
+/* ── Hide scrollbar but keep scrolling (used by the calendar month/year list) ── */
+.no-scrollbar {
+  -ms-overflow-style: none; /* IE/Edge */
+  scrollbar-width: none;    /* Firefox */
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;            /* Chrome/Safari/Webkit */
+}
+
+/* ── Pointer cursor on everything clickable ────────────────────────────────────
+ * Tailwind v4 changed the default <button> cursor from `pointer` back to the CSS
+ * default (`default`), so buttons, Radix triggers, tabs, menu items, etc. no longer
+ * show a hand on hover. Restore `cursor: pointer` for every interactive element. */
+button,
+a[href],
+label[for],
+summary,
+select,
+[role="button"],
+[role="tab"],
+[role="link"],
+[role="menuitem"],
+[role="menuitemcheckbox"],
+[role="menuitemradio"],
+[role="option"],
+[role="switch"],
+[role="checkbox"],
+[role="radio"],
+input[type="checkbox"],
+input[type="radio"],
+input[type="submit"],
+input[type="button"],
+input[type="reset"],
+input[type="file"],
+[onclick],
+[data-slot="trigger"],
+.cursor-pointer {
+  cursor: pointer;
+}
+
+/* Disabled controls never show the pointer — fall back to not-allowed. */
+button:disabled,
+button[disabled],
+button[aria-disabled="true"],
+select:disabled,
+input:disabled,
+[role="button"][aria-disabled="true"],
+[data-disabled],
+[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
+/* ── Disabled element state (_common.css) ──────────────────────────────────── */
+div.disabled,
+p.disabled,
+span.disabled,
+ul.disabled,
+li.disabled,
+input.disabled,
+textarea.disabled {
+  border-color: #E3E6E8 !important;
+  background-color: #F5F5F5 !important;
+  opacity: 0.45 !important;
+}
+
+/* ── Business Status filter row at 13px (PO request; table is already 13px) ── */
+.bs-filter-row label,
+.bs-filter-row button,
+.bs-filter-row input,
+.bs-filter-row select,
+.bs-filter-row span {
+  font-size: 13px !important;
 }
