@@ -34,3 +34,13 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# V1 reference captures (large local-only assets — not for remote)
+/specs/v1-reference/
+
+# Internal business / QA / proposal documents (kept locally, not pushed)
+/docs/
+
+# Claude Code local state (user-specific permissions + worktrees)
+.claude/settings.local.json
+.claude/worktrees/

@@ -1,94 +1,289 @@
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Khmer:wght@400;500;600;700&family=Noto+Serif:wght@400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --background: 0 0% 97%;
+    --foreground: 0 0% 9%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 9%;
+    --primary: 205.95 100% 36.3%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 9%;
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 45%;
+    --accent: 0 0% 96%;
+    --accent-foreground: 0 0% 9%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 205.95 100% 36.3%;
+    --radius: 0.5rem;
+    --chart-1: 206 100% 36%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 43 74% 66%;
+    --chart-4: 12 76% 61%;
+    --chart-5: 4 90% 58%;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 205.95 100% 36.3%;
+  }
+
+  .dark {
+    --background: 0 0% 9%;
+    --foreground: 0 0% 97%;
+    --card: 0 0% 13%;
+    --card-foreground: 0 0% 97%;
+    --popover: 0 0% 13%;
+    --popover-foreground: 0 0% 97%;
+    --primary: 206 100% 42%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 17%;
+    --secondary-foreground: 0 0% 97%;
+    --muted: 0 0% 17%;
+    --muted-foreground: 0 0% 64%;
+    --accent: 0 0% 17%;
+    --accent-foreground: 0 0% 97%;
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 0 0% 97%;
+    --border: 0 0% 17%;
+    --input: 0 0% 17%;
+    --ring: 206 100% 42%;
+    --chart-1: 206 100% 36%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 43 74% 66%;
+    --chart-4: 12 76% 61%;
+    --chart-5: 4 90% 58%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 205.95 100% 36.3%;
   }
 }
 
+@keyframes highlight-fill {
+  0%   { background-color: #fef9c3; }
+  100% { background-color: transparent; }
+}
+
+.animate-highlight-fill {
+  animation: highlight-fill 1000ms ease-out;
+}
+
 @layer base {
-  .theme {
-    --font-heading: var(--font-sans);
-    --font-sans: var(--font-sans);
-  }
-  :root {
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
-    --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
-    --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.708 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --radius: 0.625rem;
-    --sidebar: oklch(0.985 0 0);
-    --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: oklch(0.205 0 0);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.97 0 0);
-    --sidebar-accent-foreground: oklch(0.205 0 0);
-    --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: oklch(0.708 0 0);
-  }
-  .dark {
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.205 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.205 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.922 0 0);
-    --primary-foreground: oklch(0.205 0 0);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
-    --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.556 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --sidebar: oklch(0.205 0 0);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.488 0.243 264.376);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.269 0 0);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.556 0 0);
-  }
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background;
+    font-family: 'Inter', 'Noto Sans Khmer', sans-serif;
+    /*
+     * ─── TYPOGRAPHY RULE (read me before changing) ───────────────────────────
+     * Body content must be EASY to read at arm's length on a typical monitor.
+     *
+     *   • Minimum size for any user-facing content: 14px (text-sm).
+     *     Use text-xs (12px) ONLY for tertiary metadata — counts, timestamps,
+     *     small captions next to icons. Never for instructions, labels,
+     *     paragraphs, or table data.
+     *
+     *   • Color hierarchy:
+     *       - Body / paragraph / table data : #374151 (gray-700)
+     *       - Section labels / sidebar nav  : #1f2937 (gray-800)
+     *       - Tertiary metadata             : #6b7280 (gray-500)
+     *
+     *   • Weight:
+     *       - Body / paragraph              : 400
+     *       - Form labels                   : 500
+     *       - Sidebar nav / headings / table headers : 600–700
+     *
+     *   • Letter-spacing: -0.03em globally; reset to normal inside tables.
+     *   • Line-height: 1.4–1.5 for paragraphs and lists.
+     * ──────────────────────────────────────────────────────────────────────────
+     */
+    color: #494949;
+    letter-spacing: -0.03em;
   }
-  html {
-    @apply font-sans;
-  }
+}
+
+/* Global typography baseline — V1 rule applied to every element. */
+*,
+*::before,
+*::after,
+body,
+th,
+td,
+input,
+select,
+button,
+textarea {
+  font-family: 'noto_serifregular', 'Noto Serif', 'Inter', 'Noto Sans KR', 'Malgun Gothic', 'Dotum', sans-serif !important;
+  letter-spacing: -0.03em;
+}
+
+body,
+th,
+td,
+input,
+select,
+button,
+textarea {
+  font-style: normal;
+  font-weight: normal;
+  color: #494949;
+  line-height: 1.2;
+}
+
+/* All button text is bold — covers Button component and raw <button> elements.
+   Font-size is intentionally NOT forced here so dropdown/select/menu triggers
+   (which are also <button> elements via Radix) keep their original sizes. */
+button {
+  font-weight: 700 !important;
+}
+
+/* V1 table density — outside @layer so Tailwind utilities don't override. 13px for compact data tables. */
+table th,
+table td,
+table th > *,
+table td > * {
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+  letter-spacing: 0 !important;
+  color: #494949 !important;
+}
+
+table th,
+table th > * {
+  font-weight: 600 !important;
+}
+
+table thead th {
+  background-color: #ecedef !important;
+}
+
+table td,
+table td * {
+  font-weight: 500 !important;
+}
+
+table tfoot td,
+table tfoot td * {
+  font-weight: 700 !important;
+}
+
+table tfoot,
+table tfoot tr,
+table tfoot td {
+  background-color: #fafafa !important;
+}
+
+table tfoot tr,
+table tfoot td {
+  border-top: 0 !important;
+  border-bottom: 0 !important;
+}
+
+/* Bridge any sub-pixel seam between the two footer rows with a 1px border
+   matching the footer background — invisible but fills the gap. */
+table tfoot tr:nth-last-child(2) td {
+  border-bottom: 1px solid #fafafa !important;
+}
+
+/* Footer rows stick to the bottom of the scrollable table container so totals
+   stay visible when the user scrolls vertically through data rows. */
+table tfoot tr:nth-last-child(2) td {
+  position: sticky;
+  bottom: var(--tfoot-row-height, 44px);
+  z-index: 30;
+  /* Extend 3px downward so any sub-pixel seam against the next row is hidden. */
+  box-shadow: 0 3px 0 0 #fafafa;
+}
+table tfoot tr:last-child td {
+  position: sticky;
+  bottom: 0;
+  z-index: 30;
+}
+/* Paint a 3px #fafafa strip above each last-row td to absorb any sub-pixel
+   seam against the preceding tfoot row. */
+table tfoot tr:last-child td::before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: #fafafa;
+  pointer-events: none;
+}
+table tfoot tr:only-child td {
+  position: sticky;
+  bottom: 0;
+  z-index: 30;
+}
+
+/* Hide the inner horizontal scrollbar of the data-table scroll area so the
+   pagination row sits flush against the totals row. Users can still
+   scroll horizontally via touchpad / shift-wheel. */
+.contacts-table-scroll::-webkit-scrollbar:horizontal,
+.contacts-table-scroll::-webkit-scrollbar {
+  height: 0;
+  display: none;
+}
+.contacts-table-scroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+/* Push the native <input type="date"> calendar picker indicator to the right edge.
+   Chromium lays the shadow-DOM parts (datetime-edit + picker-indicator) inline,
+   so `margin-left: auto` on the indicator alone isn't honored. Expanding the
+   datetime-edit part to fill remaining space pushes the indicator flush right. */
+input[type="date"] {
+  position: relative;
+}
+input[type="date"]::-webkit-datetime-edit {
+  flex: 1 1 0% !important;
+  width: 100%;
+}
+input[type="date"]::-webkit-calendar-picker-indicator {
+  margin-left: auto !important;
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+/* Force #494949 for grayscale text utilities everywhere EXCEPT inside the top header.
+   Intentional colorful classes (text-white, text-primary, text-blue-*, text-red-*,
+   text-destructive, status badges, etc.) are NOT included here and remain untouched. */
+:is(.text-gray-300,
+    .text-gray-400,
+    .text-gray-500,
+    .text-gray-600,
+    .text-gray-700,
+    .text-gray-800,
+    .text-gray-900,
+    .text-foreground,
+    .text-muted-foreground,
+    .text-card-foreground,
+    .text-popover-foreground,
+    .text-secondary-foreground,
+    .text-accent-foreground):not(header *) {
+  color: #494949 !important;
 }
